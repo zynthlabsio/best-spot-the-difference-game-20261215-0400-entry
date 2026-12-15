@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Lane — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 34 34"><rect x="12" y="2" width="10" height="3" rx="1" fill="#c98a2e"/><path d="M8 8 Q17 4 26 8 L26 24 Q17 28 8 24 Z" fill="#ffb63d"/><path d="M12 8 Q17 6 22 8 L22 24 Q17 26 12 24 Z" fill="#ffd166"/><rect x="12" y="27" width="10" height="3" rx="1" fill="#c98a2e"/><line x1="17" y1="5" x2="17" y2="2" stroke="#c98a2e" stroke-width="2"/></svg></span>
+      <div class="brand-text">
+        <h1>Lantern Lane</h1>
+        <p>Spot the Difference &middot; a lantern-lit hunt</p>
+      </div>
+    </div>
+    <div class="top-stats">
+      <div class="stat" id="stat-score"><span class="stat-label">SCORE</span><span class="stat-value" id="score-value">0</span></div>
+      <div class="stat" id="stat-combo"><span class="stat-label">COMBO</span><span class="stat-value" id="combo-value">&times;1</span></div>
+      <div class="stat" id="stat-best"><span class="stat-label">BEST</span><span class="stat-value" id="best-value">0</span></div>
+    </div>
+  </header>
+
+  <section id="levelbar">
+    <div class="level-info">
+      <span id="level-name">Harbor at Dusk</span>
+      <span id="level-sub">Level 1 of 5 &middot; find 7 differences</span>
+    </div>
+    <div class="level-progress" aria-label="Level progress">
+      <div class="level-dots" id="level-dots"></div>
+    </div>
+    <div class="timer-wrap">
+      <div class="timer-label"><span id="timer-text">2:30</span><span class="timer-caption">left</span></div>
+      <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+    </div>
+  </section>
+
+  <main id="stage">
+    <div class="panel" id="panel-left-wrap">
+      <div class="panel-tag"><span class="panel-letter">A</span><span>ORIGINAL</span></div>
+      <canvas id="panel-left" width="560" height="400"></canvas>
+      <div class="panel-foot"><span id="left-hint">Click a difference on either picture</span></div>
+    </div>
+    <div class="divider" aria-hidden="true">
+      <div class="divider-line"></div>
+      <div class="divider-badge"><span id="found-count">0</span><span class="divider-of">/</span><span id="total-count">7</span></div>
+      <div class="divider-caption">FOUND</div>
+      <div class="divider-line"></div>
+    </div>
+    <div class="panel" id="panel-right-wrap">
+      <div class="panel-tag"><span class="panel-letter">B</span><span>CHANGED</span></div>
+      <canvas id="panel-right" width="560" height="400"></canvas>
+      <div class="panel-foot"><span id="right-hint">Differences hide in the details</span></div>
+    </div>
+  </main>
+
+  <section id="found-strip" aria-label="Differences found">
+    <div class="strip-label">FOUND</div>
+    <ol id="found-list"></ol>
+    <div class="strip-label strip-label-right">REMAINING <span id="remaining-count">7</span></div>
+  </section>
+
+  <footer id="controls">
+    <button id="btn-hint" class="ctl-btn" type="button">
+      <span class="ctl-key">H</span><span class="ctl-name">Hint</span>
+      <span class="ctl-sub" id="hint-sub">3 left &middot; &minus;50 pts</span>
+    </button>
+    <button id="btn-zoom" class="ctl-btn" type="button">
+      <span class="ctl-key">Z</span><span class="ctl-name">Zoom</span>
+      <span class="ctl-sub" id="zoom-sub">magnifier off</span>
+    </button>
+    <button id="btn-sound" class="ctl-btn" type="button">
+      <span class="ctl-key">M</span><span class="ctl-name">Sound</span>
+      <span class="ctl-sub" id="sound-sub">on</span>
+    </button>
+    <button id="btn-pause" class="ctl-btn" type="button">
+      <span class="ctl-key">P</span><span class="ctl-name">Pause</span>
+      <span class="ctl-sub">take a breath</span>
+    </button>
+    <button id="btn-restart" class="ctl-btn" type="button">
+      <span class="ctl-key">R</span><span class="ctl-name">Restart</span>
+      <span class="ctl-sub">level over</span>
+    </button>
+    <div class="controls-note">
+      <span><b>Click</b> a difference &middot; <b>H</b> hint &middot; <b>Z</b> zoom &middot; <b>1&ndash;5</b> jump to a level</span>
+      <span id="accuracy-line">Accuracy 100% &middot; 0 misses</span>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="combo-pop" aria-hidden="true"></div>
+</div>
+
+<div id="overlay" class="hidden">
+  <div id="overlay-card"></div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
